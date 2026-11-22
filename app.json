@@ -3,7 +3,7 @@
   "slug": "solitaire-fara-frontiere",
   "name": "Solitaire fără frontiere",
   "version": "2.3.3",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "Atlas de solitaire (pasiență) cu cărți: 13 jocuri jucabile de un singur jucător – Klondike, FreeCell, Spider, Yukon, Pyramid, TriPeaks, Golf, Scorpion, Canfield, Forty Thieves, Clock, Baker's Dozen, Eight Off. Offline, fără telemetrie.",
   "egress": [],
   "permissions": [
@@ -13,8 +13,8 @@
     "WebGL"
   ],
   "storageKeys": [],
-  "sizeBytes": 862144,
-  "sha256": "fcc48951703eafa271e1fcf873acde5ace629bdec30afe021c659fe39fb8a967",
+  "sizeBytes": 862204,
+  "sha256": "1e3b4af60be614ed3cc592ab5ecbee56c888837b629d8d94aca85da6a0644946",
   "csp": {
     "present": true,
     "directives": {
@@ -25,7 +25,8 @@
       "base-uri": "'none'",
       "form-action": "'none'",
       "manifest-src": "'self'",
-      "worker-src": "'self'"
+      "worker-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"

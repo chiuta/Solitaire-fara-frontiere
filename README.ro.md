@@ -126,7 +126,7 @@ Un singur fișier, `index.html`: fără CDN, fără fonturi sau scripturi extern
 
 ## Licență
 
-MIT — vezi fișierul LICENSE.
+Apache-2.0 — vezi fișierul LICENSE.
 
 ## Autor
 

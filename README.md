@@ -124,7 +124,7 @@ A single file, `index.html`: no CDN, no external fonts or scripts, no tracking, 
 
 ## License
 
-MIT — see the LICENSE file.
+Apache-2.0 — see the LICENSE file.
 
 ## Author
 

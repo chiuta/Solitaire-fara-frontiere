@@ -112,7 +112,7 @@ Ouvrez `index.html` dans un navigateur — aucun serveur, compilation ou install
 
 ## Licence
 
-MIT — voir le fichier LICENSE.
+Apache-2.0 — voir le fichier LICENSE.
 
 ## Auteur
 

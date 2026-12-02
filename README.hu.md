@@ -112,7 +112,7 @@ Nyisd meg az `index.html` fájlt egy böngészőben — nincs szükség szerverr
 
 ## Licenc
 
-MIT — lásd a LICENSE fájlt.
+Apache-2.0 — lásd a LICENSE fájlt.
 
 ## Szerző
 

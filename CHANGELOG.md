@@ -2,6 +2,10 @@
 
 Format: [SemVer](https://semver.org/lang/ro/) MAJOR.MINOR.PATCH. Istoricul versiunilor 1.x se află în secțiunea „Istoric / Changelog” din `README.ro.md`.
 
+## Nepublicat
+
+- Un joc început (cu mutări) și neterminat nu se mai pierde printr-o reîncărcare sau închidere accidentală a paginii: browserul cere confirmarea. Test: `tests/unload-guard.test.mjs`
+
 ## 2.3.5 — 2026-12-13
 
 Audit adversarial (13 decembrie 2026):

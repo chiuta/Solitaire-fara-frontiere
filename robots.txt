@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solitaire-fara-frontiere.chiuta.ro/sitemap.xml

@@ -13,8 +13,8 @@
     "WebGL"
   ],
   "storageKeys": [],
-  "sizeBytes": 915376,
-  "sha256": "c3e92d39b2c457675484a5d29e0a0fa44e90faab379a70cca537ac74daf70932",
+  "sizeBytes": 916997,
+  "sha256": "4643d2ee8f5c4461634dcb04d27b8b8133c5d072d820b328015d743c9e13c96d",
   "csp": {
     "present": true,
     "directives": {
@@ -89,10 +89,10 @@
   "selfSerializing": false,
   "quality": {
     "scores": {
-      "perf": 0,
-      "a11y": 0,
-      "bp": 0,
-      "seo": 0
+      "perf": 65,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
     },
     "date": "2026-12-18",
     "tool": "Lighthouse 12.8.2",

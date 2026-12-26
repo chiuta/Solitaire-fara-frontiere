@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "solitaire-fara-frontiere",
   "name": "Solitaire fără frontiere",
-  "version": "2.3.5",
-  "updated": "2026-12-13",
+  "version": "2.4.0",
+  "updated": "2026-12-26",
   "description": "Atlas de solitaire (pasiență): 13 jocuri jucabile – Klondike, FreeCell, Spider, Yukon, Pyramid, TriPeaks, Golf și altele. Offline, fără telemetrie.",
   "egress": [],
   "permissions": [
@@ -13,8 +13,8 @@
     "WebGL"
   ],
   "storageKeys": [],
-  "sizeBytes": 925750,
-  "sha256": "91b43f62659006782427f47e83371d616dc11743656d36d8ff274efc9db289e5",
+  "sizeBytes": 926429,
+  "sha256": "aa158c4d8bf3b1022e3e636da2e5d835067fe90baf0e35ed5b05532208511481",
   "csp": {
     "present": true,
     "directives": {

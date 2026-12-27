@@ -7257,7 +7257,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <!--seo:end-->
 <meta name="theme-color" content="#120d09">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-Jj254Ir5OJCITjWbhKHnUBqTffISgD7C8MzEXAlJdM8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-6mJ+y0vzx6lX06f0Gc0ENYPRbv09GGkGskP5gbgGx50=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-Jj254Ir5OJCITjWbhKHnUBqTffISgD7C8MzEXAlJdM8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-rn571+QJjDj070aZZbwJGlAUnkNn/8ry15Bz0DYrpU4=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <style>
 :root{--bg:#120d09;--bg2:#1d1610;--panel:#271c13;--panel2:#31241a;--line:#5a4426;--ink:#f1e6cc;--muted:#c4b393;--gold:#c8832a;--gold2:#e8c87a;--felt:#16271d;--felt2:#0e1a13;
 --cardbg:#f6efdc;--cardline:#3b2f1c;--black:#1a1710;--red:#b3261e;--blue:#1c5aa6;--green:#1c7a3d;--sel:#ffd36b;--cur:#8ad1ff;--hintc:#7bf0a0;
@@ -8275,20 +8275,22 @@ var SOL = (function () {
     this.g = g; this.opts = opts; this.seed = seed;
     this.st = newGame(g, opts, seed); this.first = this.st;
     this.past = []; this.future = [];
+    this.hist = []; this.redoH = []; // mutările fiecărei intrări din istoric, pentru salvare
   }
   Session.prototype.play = function (mv) {
     var m = legal(this.st, mv); if (!m) return false;
-    this.past.push(this.st); this.future = [];
+    this.past.push(this.st); this.future = []; this.hist.push([mv]); this.redoH = [];
     this.st = apply(this.st, m); return true;
   };
   /* grup: o singură intrare în istoric pentru mai multe mutări (mutare + mutări automate, auto-completare) */
-  Session.prototype.begin = function () { this.past.push(this.st); this.future = []; };
+  Session.prototype.begin = function () { this.past.push(this.st); this.future = []; this.hist.push([]); this.redoH = []; };
   Session.prototype.step = function (mv) {
     var m = legal(this.st, mv); if (!m) return false;
+    if (this.hist.length) this.hist[this.hist.length - 1].push(mv);
     this.st = apply(this.st, m); return true;
   };
-  Session.prototype.undo = function () { if (!this.past.length) return false; this.future.push(this.st); this.st = this.past.pop(); return true; };
-  Session.prototype.redo = function () { if (!this.future.length) return false; this.past.push(this.st); this.st = this.future.pop(); return true; };
+  Session.prototype.undo = function () { if (!this.past.length) return false; this.future.push(this.st); this.st = this.past.pop(); this.redoH.push(this.hist.pop()); return true; };
+  Session.prototype.redo = function () { if (!this.future.length) return false; this.past.push(this.st); this.st = this.future.pop(); this.hist.push(this.redoH.pop()); return true; };
 
   /* ---------- solver (căutare best-first cu limite) ---------- */
   var TUNE = { fd: 2, fnd: 8, inv: 1, bad: 1 };
@@ -9622,6 +9624,7 @@ ATLAS.forEach(function (a) { Object.keys(ATLAS_L10N).forEach(function (l) { var 
     G.sel = null; G.plan = null; G.csState = null;
     render(anim); updateStatus(); updateButtons();
     checkEnd();
+    saveRun();
     maybeAutoFinish();
   }
   function doMove(m) {
@@ -9671,8 +9674,25 @@ ATLAS.forEach(function (a) { Object.keys(ATLAS_L10N).forEach(function (l) { var 
   }
   function undo() { cancelRun(); G.solveRun++; clearHint(); if (G.ses.undo()) { G.over = false; $('bannerBox').textContent = ''; setMsg(''); afterChange(true); } else updateButtons(); }
   function redo() { cancelRun(); G.solveRun++; clearHint(); if (G.ses.redo()) { setMsg(''); afterChange(true); } else updateButtons(); }
+  /* partida în curs supraviețuiește reîncărcării: se salvează sămânța și mutările */
+  function saveRun() {
+    if (!G.ses) return;
+    store.set('sol.game.v1', { v: 1, game: G.game, opts: G.opts, seed: G.seed, h: G.ses.hist, elapsed: curElapsed(), started: G.started, won: G.winRecorded });
+  }
+  function restoreRun(sv) {
+    if (!sv || sv.v !== 1 || SOL.GAMES.indexOf(sv.game) < 0 || !Array.isArray(sv.h) || !sv.h.length) return;
+    try {
+      startGame(sv.game, sv.opts, sv.seed, true);
+      var ses = new SOL.Session(sv.game, G.opts, sv.seed);
+      sv.h.forEach(function (e) { ses.begin(); e.forEach(function (m) { if (!ses.step(m)) throw new Error('mutare'); }); });
+      cancelRun(); G.ses = ses; G.started = !!sv.started; G.winRecorded = !!sv.won; G.elapsed = +sv.elapsed || 0; G.tStart = 0;
+      setMsg(''); render(false); updateStatus(); updateButtons(); checkEnd();
+      if (G.started && !G.over) startTimer();
+    } catch (e) { startGame(sv.game, sv.opts, randomDeal()); }
+  }
   function updateButtons() {
     var ses = G.ses;
+    saveRun();
     $('undoBtn').disabled = !ses.past.length;
     $('redoBtn').disabled = !ses.future.length;
     G.finPlan = SOL.autoFinishPlan(ses.st);
@@ -10219,10 +10239,14 @@ ATLAS.forEach(function (a) { Object.keys(ATLAS_L10N).forEach(function (l) { var 
     var rt = 0;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!$('panePlay').hidden) render(false); }, 120); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) { stopTimer(); } else if (G.started && !G.over) startTimer(); });
+    var sv = store.get('sol.game.v1'); // citit înainte ca startGame să-l suprascrie
+    window.addEventListener('pagehide', saveRun);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) saveRun(); });
     var g0 = (prefs.game && SOL.GAMES.indexOf(prefs.game) >= 0) ? prefs.game : 'klondike';
     G.game = g0;
     G.opts = SOL.defaultOpts(g0); // inițial, pentru buildOptions
     startGame(g0, (prefs.opts && prefs.opts[g0]) || null, randomDeal());
+    restoreRun(sv);
     if (window.location.hash === '#play') showTab('play');
     window.__sol = { SOLV_RATE: SOLV_RATE, solvTriesFor: solvTriesFor, showSolvRate: showSolvRate, G: G, SOL: SOL, showTab: showTab, startGame: startGame, onTap: onTap, dailySeed: dailySeed, findSolvable: findSolvable, recStart: recStart, recWin: recWin, loadStats: loadStats, showStats: showStats };
   }
